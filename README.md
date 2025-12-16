@@ -8,9 +8,8 @@ The Machine Learning model file (`backend/quake_model.pkl`) is **not included** 
 1.  Navigate to the project root directory.
 2.  Run the training script (ensure your python environment has `pandas` and `scikit-learn` installed):
     ```bash
-    python model/train.py
+    python model/preprocess_model.ipynb
     ```
-    *(Note: Replace `model/train.py` with the actual name of your training script if it is different).*
 
 3.  Verify that the file `backend/quake_model.pkl` has been created.
 4.  You can now start the backend server via Docker or locally.
