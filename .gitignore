@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.pyc
+venv/
+.env
+
+# Node / React
+node_modules/
+build/
+dist/
+npm-debug.log
+
+# Docker & Database
+# (If your .db file is <100MB, you can remove the next line to upload it)
+# earthquakes.db 
+.DS_Store
+
+# Backend
+backend/quake_model.pkl

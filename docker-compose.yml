@@ -1,0 +1,45 @@
+version: '3.8'
+
+services:
+  # 1. FastAPI Backend
+  backend:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./backend:/app  # Hot-reloading for development
+    depends_on:
+      - superset
+
+  # 2. React Frontend
+  frontend:
+    build: ./frontend
+    ports:
+      - "5173:5173"
+    volumes:
+      - ./frontend:/app
+      - /app/node_modules # Prevent overwriting node_modules
+    environment:
+      - CHOKIDAR_USEPOLLING=true # Helps with hot-reloading on Windows/Docker
+
+  # 3. Apache Superset (Big Data Viz)
+  superset:
+    image: apache/superset
+    ports:
+      - "8088:8088" 
+    environment:
+      - SUPERSET_SECRET_KEY=complex-secret-key-change-this
+    depends_on:
+      - redis
+    volumes:
+    - ./superset_config.py:/app/pythonpath/superset_config.py
+    command: >
+      /bin/sh -c "
+      superset fab create-admin --username admin --firstname Superset --lastname Admin --email admin@test.com --password admin && 
+      superset db upgrade && 
+      superset init && 
+      /usr/bin/run-server.sh"
+
+  # 4. Redis (Cache)
+  redis:
+    image: redis:latest
